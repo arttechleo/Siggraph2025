@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGGRAPH 2025 - Personal Schedule</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.4;
+    }
+    
+    .container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 10px;
+    }
+    
+    .header {
+        text-align: center;
+        padding: 20px 0;
+        background: rgba(255, 255, 255, 0.95);
+        margin-bottom: 20px;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        backdrop-filter: blur(8px);
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .header p {
+        color: #7f8c8d;
+        font-size: 0.9em;
+    }
+    
+    .day-section {
+        margin-bottom: 25px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        backdrop-filter: blur(8px);
+    }
+    
+    .day-header {
+        background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 15px;
+        font-size: 1.3em;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    .event-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .event-row {
+        border-bottom: 1px solid #ecf0f1;
+        transition: background-color 0.3s ease;
+    }
+    
+    .event-row:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .event-row:last-child {
+        border-bottom: none;
+    }
+    
+    .time-cell {
+        padding: 15px 10px;
+        font-weight: bold;
+        font-size: 0.85em;
+        color: #2980b9;
+        width: 80px;
+        vertical-align: top;
+        text-align: center;
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    }
+    
+    .event-cell {
+        padding: 15px;
+        vertical-align: top;
+    }
+    
+    .event-title {
+        font-weight: bold;
+        font-size: 0.95em;
+        margin-bottom: 5px;
+        color: #2c3e50;
+    }
+    
+    .event-title a {
+        color: #2c3e50;
+        text-decoration: none;
+    }
+    
+    .event-title a:hover {
+        color: #3498db;
+    }
+    
+    .event-meta {
+        font-size: 0.75em;
+        color: #7f8c8d;
+        margin-bottom: 3px;
+    }
+    
+    .location {
+        background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+        color: #2c3e50;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.7em;
+        font-weight: 500;
+        display: inline-block;
+        margin-top: 5px;
+    }
+    
+    .priority-high {
+        position: relative;
+    }
+    
+    .priority-high::before {
+        content: "⭐";
+        position: absolute;
+        left: -5px;
+        top: 15px;
+        font-size: 1.2em;
+    }
+    
+    .priority-high .event-title {
+        padding-left: 25px;
+        font-weight: 900;
+        color: #e74c3c;
+    }
+    
+    .event-type {
+        background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+        color: #2c3e50;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-size: 0.65em;
+        margin-right: 5px;
+        display: inline-block;
+    }
+    
+    .legend {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        backdrop-filter: blur(8px);
+    }
+    
+    .legend h3 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+    
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 0.85em;
+    }
+    
+    .legend-icon {
+        margin-right: 10px;
+        width: 20px;
+    }
+    
+    .multi-day {
+        background: rgba(255, 193, 7, 0.1);
+    }
+    
+    .special-event {
+        background: rgba(220, 53, 69, 0.1);
+    }
+    
+    .hands-on {
+        background: rgba(40, 167, 69, 0.1);
+    }
+    
+    @media (max-width: 480px) {
+        .time-cell {
+            width: 70px;
+            font-size: 0.75em;
+            padding: 10px 5px;
+        }
+        
+        .event-cell {
+            padding: 10px;
+        }
+        
+        .event-title {
+            font-size: 0.85em;
+        }
+        
+        .event-meta {
+            font-size: 0.7em;
+        }
+        
+        .location {
+            font-size: 0.65em;
+            margin-top: 3px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 SIGGRAPH 2025</h1>
+            <p>Personal Schedule - Gaussian Splatting & VR/MR Focus</p>
+            <p style="font-size: 0.8em; margin-top: 5px;">Vancouver, BC • All times PDT</p>
+        </div>
+
+```
+    <div class="legend">
+        <h3>Legend</h3>
+        <div class="legend-item">
+            <span class="legend-icon">⭐</span>
+            <span>High Priority - Must Attend</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon">🔗</span>
+            <span>Click event titles for details</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-icon">💻</span>
+            <span>Hands-on - Bring laptop</span>
+        </div>
+    </div>
+    
+    <!-- Sunday -->
+    <div class="day-section">
+        <div class="day-header">Sunday, August 10</div>
+        <table class="event-table">
+            <tr class="event-row">
+                <td class="time-cell">10:45am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_162&sess=sess168">Leveraging 3D Expertise for Jobs Outside of Entertainment</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Talk</span>Fashion, Product Design, Architecture</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high special-event">
+                <td class="time-cell">12:30pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=misc_159&sess=sess321">Ed Catmull: Toy Story 30th Anniversary</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Special</span>Pixar co-founder, Pioneers Featured Speaker</div>
+                    <div class="location">West Building, Ballroom C</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">2:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=bof_209&sess=sess601">The Future of XR/AI in Smart Glasses</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">BoF</span>Meta, Google, Snap, XREAL discussion</div>
+                    <div class="location">East Building, Room 13</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high special-event">
+                <td class="time-cell">2:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=cafcur_101&sess=sess322">Toy Story Screening + Trivia</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Film</span>30th Anniversary celebration</div>
+                    <div class="location">West Building, Ballroom C</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">2:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_239&sess=sess192">VR That Doesn't Make You Sick</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Course</span>Understanding & Mitigating Cybersickness</div>
+                    <div class="location">West Building, Rooms 205-207</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">6:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">Poster Session - All Technical Papers</div>
+                    <div class="event-meta"><span class="event-type">Networking</span>Perfect for meeting researchers</div>
+                    <div class="location">West Building, Ballroom AB</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Monday -->
+    <div class="day-section">
+        <div class="day-header">Monday, August 11</div>
+        <table class="event-table">
+            <tr class="event-row">
+                <td class="time-cell">10:55am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1516&sess=sess139">Interactive AI Character Experiences</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Digital Einstein platform</div>
+                    <div class="location">West Building, Rooms 118-120</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">10:55am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=paperstog_123&sess=sess105">SpotLessSplats: Ignoring Distractors in 3DGS</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Reconstruct it All session</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_754&sess=sess139">HOIGaze: Gaze Estimation in XR</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Hand-Object Interactions (Less interested)</div>
+                    <div class="location">West Building, Rooms 118-120</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1268&sess=sess105">Echoes of the Coliseum: 3D Live Sports</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>3D streaming with synthetic dataset</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">2:10pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_666&sess=sess110">Text-based Animatable 3D Avatars</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>3DGS avatar generation</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">2:40pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1203&sess=sess110">3DGH: 3D Head Generation</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Composable Hair and Face (Less interested)</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">2:50pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_525&sess=sess159">Gaussian Wave Splatting for Holography</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Computer-Generated Holography</div>
+                    <div class="location">West Building, Rooms 118-120</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">3:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=spst_189&sess=sess381">THE TENT: Spatial Storytelling Case Study</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Spatial</span>AR tabletop narrative with volumetric video</div>
+                    <div class="location">TBD</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high hands-on">
+                <td class="time-cell">3:30pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_405&sess=sess306">Apple Vision Pro Development 💻</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Lab</span>Spatial Design, CoreML, RealityKit</div>
+                    <div class="location">West Building, Exhibit Hall B</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">3:45pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1011&sess=sess144">Painting with 3D Gaussian Splat Brushes</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Interactive system for artists</div>
+                    <div class="location">West Building, Rooms 118-120</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">4:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">NVIDIA Research Special Address</div>
+                    <div class="event-meta"><span class="event-type">Special</span>AI-driven graphics breakthroughs</div>
+                    <div class="location">TBD</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">4:15pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_435&sess=sess113">Reservoir Splatting</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Temporal Path Resampling & Motion Blur</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">4:45pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_318&sess=sess144">VR-Doh: Hands-on 3D Modeling in VR</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>3D Gaussian Splatting scenes in real time</div>
+                    <div class="location">West Building, Rooms 118-120</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Tuesday -->
+    <div class="day-section">
+        <div class="day-header">Tuesday, August 12</div>
+        <table class="event-table">
+            <tr class="event-row priority-high">
+                <td class="time-cell">8:00am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=ftalk_102&sess=sess487">The Future of Storytelling in XR and AI</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Frontiers</span>Interactivity, immersion, AI collaboration</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">10:00am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=bof_150&sess=sess364">Entrepreneur Meetup</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">BoF</span>Startup stories, struggles, successes</div>
+                    <div class="location">East Building, Room 12</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">10:45am</td>
+                <td class="event-cell">
+                    <div class="event-title">Gaussian Splats Standardization Workshop</div>
+                    <div class="event-meta"><span class="event-type">Workshop</span>Metaverse Standards Forum</div>
+                    <div class="location">East Building, Room 8</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1413&sess=sess115">Gaussian Compression for Precomputed Lighting</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Light field probes, 1:50 compression</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high hands-on">
+                <td class="time-cell">12:30pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_182&sess=sess299">Gaussian Splat Rendering for Mobile VR 💻</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Lab</span>Unity, RenderDoc, optimizations</div>
+                    <div class="location">West Building, Rooms 121-122</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">1:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=spst_212&sess=sess483">BEASTS: Virtual Puppetry & XR Research</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Spatial</span>Stanford Lab, Korean folklore</div>
+                    <div class="location">TBD</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">3:45pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_271&sess=sess160">Digital Meets Handmade: VP for Stop-motion</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Talk</span>Aardman Animations R&D with XR</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Wednesday -->
+    <div class="day-section">
+        <div class="day-header">Wednesday, August 13</div>
+        <table class="event-table">
+            <tr class="event-row priority-high">
+                <td class="time-cell">9:30am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_195&sess=sess128">Drag Your Gaussian</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Drag-based editing with Score Distillation</div>
+                    <div class="location">West Building, Rooms 211-214</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">10:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=spst_170&sess=sess378">Space Echo 2.0: Communication Barriers in VR</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Spatial</span>Multiplayer VR experience</div>
+                    <div class="location">TBD</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">10:45am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_461&sess=sess164">Dune: Prophecy Gaussian Splat Pipeline</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Talk</span>HBO series production case study</div>
+                    <div class="location">West Building, Rooms 109-110</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:00am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=bof_180&sess=sess586">🔥 3D Gaussian Splatting BoF (4 HOURS!)</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">BoF</span>Industrial, Interactive, Immersive Applications</div>
+                    <div class="location">East Building, Room 12</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:05am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_366&sess=sess153">StreamME: 3D Avatar from Live Stream</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>10s basic, 5min high-quality (Less interested)</div>
+                    <div class="location">West Building, Rooms 220-222</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:07am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=gensub_279&sess=sess164">Cultural Heritage with 3DGS & Game Engines</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Talk</span>Hong Kong Hakka mansion case study</div>
+                    <div class="location">West Building, Rooms 109-110</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">11:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=papers_1048&sess=sess153">ScaffoldAvatar: High-Fidelity Gaussian Avatars</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Patch expressions, real-time rendering</div>
+                    <div class="location">West Building, Rooms 220-222</div>
+                </td>
+            </tr>
+            <tr class="event-row priority-high">
+                <td class="time-cell">11:15am</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=paperstog_109&sess=sess119">Don't Splat your Gaussians</a>
+                    </div>
+                    <div class="event-meta"><span class="event-type">Paper</span>Volumetric Ray-Traced Primitives</div>
+                    <div class="location">West Building, Rooms 301-305</div>
+                </td>
+            </tr>
+            <tr class="event-row">
+                <td class="time-cell">1:00pm</td>
+                <td class="event-cell">
+                    <div class="event-title">
+                        <a href="https://s2025.conference-schedule.org/presentation/?id=spst_128&sess=sess380">Quantum Theater: Post-AI Liveness</a>
+                    </div>
+                    <div class="event-meta"><span
+```
